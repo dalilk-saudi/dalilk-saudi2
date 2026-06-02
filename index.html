@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <m
+$0eta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليلك السعودي | جميع مدن المملكة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/animejs/lib/anime.min.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #065f46 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        .city-card {
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+        .city-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 1.5rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .city-overlay:hover {
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+        }
+        .city-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .city-card:hover .city-image {
+            transform: scale(1.05);
+        }
+        .emergency-btn {
+            transition: transform 0.2s ease;
+        }
+        .emergency-btn:hover {
+            transform: scale(1.05);
+        }
+        .language-switcher {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 100;
+        }
+        .language-btn {
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .language-btn:hover {
+            transform: scale(1.1);
+        }
+        .dark-mode-toggle {
+            position: fixed;
+            bottom: 80px;
+            left: 20px;
+            z-index: 100;
+        }
+        .dark-mode-btn {
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .dark-mode-btn:hover {
+            transform: scale(1.1);
+        }
+        .dark-mode {
+            background-color: #1a202c;
+            color: #f7fafc;
+        }
+        .dark-mode .bg-white {
+            background-color: #2d3748 !important;
+            color: #f7fafc;
+        }
+        .dark-mode .bg-gray-50 {
+            background-color: #1a202c !important;
+        }
+        .dark-mode .text-gray-800 {
+            color: #f7fafc !important;
+        }
+        .dark-mode .bg-gray-800 {
+            background-color: #1a202c !important;
+        }
+        .dark-mode .text-gray-400 {
+            color: #a0aec0 !important;
+        }
+        .dark-mode .shadow-md {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3) !important;
+        }
+        .dark-mode .bg-white {
+            background-color: #2d3748 !important;
+        }
+        .dark-mode .text-gray-600 {
+            color: #a0aec0 !important;
+        }
+        .dark-mode .bg-gray-100 {
+            background-color: #2d3748 !important;
+        }
+        .dark-mode .border-gray-700 {
+            border-color: #4a5568 !important;
+        }
+        .transport-card {
+            height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        .transport-card:hover {
+            transform: translateY(-5px);
+        }
+        .qr-code-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .qr-code {
+            width: 150px;
+            height: 150px;
+            margin-bottom: 15px;
+            background: #fff;
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+        }
+        .gps-tracker {
+            position: fixed;
+            bottom: 140px;
+            left: 20px;
+            z-index: 100;
+        }
+        .gps-btn {
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .gps-btn:hover {
+            transform: scale(1.1);
+        }
+        .gps-active {
+            background: #10B981;
+            color: white;
+        }
+        #gpsMap {
+            height: 300px;
+            width: 100%;
+            border-radius: 12px;
+            display: none;
+            margin-top: 20px;
+        }
+    </style>
+    <!-- Leaflet CSS for GPS Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+</head>
+<body class="bg-gray-50 text-gray-800 transition-colors duration-300">
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <div class="language-btn" id="languageBtn">
+            <span id="currentLang">EN</span>
+        </div>
+    </div>
+
+    <!-- Dark Mode Toggle -->
+    <div class="dark-mode-toggle">
+        <div class="dark-mode-btn" id="darkModeBtn">
+            <i data-feather="moon" id="darkModeIcon"></i>
+        </div>
+    </div>
+
+    <!-- GPS Tracker Toggle -->
+    <div class="gps-tracker">
+        <div class="gps-btn" id="gpsBtn">
+            <i data-feather="map-pin" id="gpsIcon"></i>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50 transition-colors duration-300">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <div class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center">
+                    <i data-feather="map" class="text-white"></i>
+                </div>
+                <h1 class="text-xl font-bold text-gray-800 transition-colors duration-300">دليلك السعودي</h1>
+            </div>
+            <nav class="hidden md:flex space-x-6 space-x-reverse">
+                <a href="#cities" class="text-gray-700 hover:text-green-600 transition-all">المدن</a>
+                <a href="#tourism" class="text-gray-700 hover:text-green-600 transition-all">السياحة</a>
+                <a href="#transport" class="text-gray-700 hover:text-green-600 transition-all">المواصلات</a>
+                <a href="#services" class="text-gray-700 hover:text-green-600 transition-all">الخدمات</a>
+                <a href="#emergency" class="text-gray-700 hover:text-green-600 transition-all">الطوارئ</a>
+            </nav>
+            <button class="md:hidden focus:outline-none" id="mobile-menu-btn">
+                <i data-feather="menu" class="text-gray-700"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="hidden md:hidden bg-white shadow-lg transition-colors duration-300" id="mobile-menu">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+                <a href="#cities" class="text-gray-700 hover:text-green-600 transition-all py-2">المدن</a>
+                <a href="#tourism" class="text-gray-700 hover:text-green-600 transition-all py-2">السياحة</a>
+                <a href="#transport" class="text-gray-700 hover:text-green-600 transition-all py-2">المواصلات</a>
+                <a href="#services" class="text-gray-700 hover:text-green-600 transition-all py-2">الخدمات</a>
+                <a href="#emergency" class="text-gray-700 hover:text-green-600 transition-all py-2">الطوارئ</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white py-20 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 w-20 h-20 bg-white rounded-full floating" style="animation-delay: 0s;"></div>
+            <div class="absolute top-1/4 right-1/4 w-16 h-16 bg-white rounded-full floating" style="animation-delay: 1s;"></div>
+            <div class="absolute bottom-20 left-1/3 w-12 h-12 bg-white rounded-full floating" style="animation-delay: 2s;"></div>
+        </div>
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6" data-aos="fade-down">المملكة… حيث يلتقي الماضي العريق بالمستقبل الواعد </h1>
+            <p class="text-xl md:text-2xl mb-8" data-aos="fade-down" data-aos-delay="100">كل مدينة في المملكة تحمل سحرها الخاص وتاريخها العريق</p>
+            <div class="max-w-md mx-auto relative" data-aos="fade-up" data-aos-delay="200">
+                <input type="text" placeholder="ابحث عن مدينة..." class="w-full py-3 px-4 rounded-full text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-400" id="searchInput">
+                <button class="absolute left-3 top-1/2 transform -translate-y-1/2 bg-green-600 text-white p-2 rounded-full hover:bg-green-700 transition-all">
+                    <i data-feather="search"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cities Section -->
+    <section id="cities" class="py-16 bg-gray-50 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 transition-colors duration-300" data-aos="fade-up">مدن المملكة</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="citiesGrid">
+                
+                <!-- الرياض -->
+                <div class="city-card bg-white shadow-md card-hover transition-all" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://assets.enuygun.com/media/lib/570x400/uploads/image/riyadh-54605.jpeg" alt="الرياض" class="city-image">
+                    <div class="city-overlay">
+                        <h3 class="text-2xl font-bold mb-2">الرياض</h3>
+                        <p class="text-sm mb-3">عاصمة المملكة وقلبها النابض</p>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <a href="https://www.google.com/maps/place/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" class="inline-block bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-all flex-1 text-center">الخريطة</a>
+                            <button class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all flex-1 transport-btn" data-city="الرياض">المواصلات</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- جدة -->
+                <div class="city-card bg-white shadow-md card-hover transition-all" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://saudipedia.com/var/site/storage/images/2/8/1/2/4622182-1-ara-SA/a52109b6b41e-65486.jpg" alt="جدة" class="city-image">
+                    <div class="city-overlay">
+                        <h3 class="text-2xl font-bold mb-2">جدة</h3>
+                        <p class="text-sm mb-3">عروس البحر الأحمر</p>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <a href="https://www.google.com/maps/place/%D8%AC%D8%AF%D8%A9" target="_blank" class="inline-block bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-all flex-1 text-center">الخريطة</a>
+                            <button class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all flex-1 transport-btn" data-city="جدة">المواصلات</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مكة المكرمة -->
+                <div class="city-card bg-white shadow-md card-hover transition-all" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://makkah-madinah.accor.com/wp-content/uploads/2025/06/Destination_Mecca_17.jpg" alt="مكة المكرمة" class="city-image">
+                    <div class="city-overlay">
+                        <h3 class="text-2xl font-bold mb-2">مكة المكرمة</h3>
+                        <p class="text-sm mb-3">قبلة المسلمين</p>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <a href="https://www.google.com/maps/place/%D9%85%D9%83%D8%A9+%D8%A7%D9%84%D9%85%D9%83%D8%B1%D9%85%D8%A9" target="_blank" class="inline-block bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-all flex-1 text-center">الخريطة</a>
+                            <button class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all flex-1 transport-btn" data-city="مكة">المواصلات</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المدينة المنورة -->
+                <div class="city-card bg-white shadow-md card-hover transition-all" data-aos="fade-up" data-aos-delay="400">
+                    <img src="https://static.srpcdigital.com/styles/1037xauto/public/2014/04/01/1395849838834267800.jpg.webp" alt="المدينة المنورة" class="city-image">
+                    <div class="city-overlay">
+                        <h3 class="text-2xl font-bold mb-2">المدينة المنورة</h3>
+                        <p class="text-sm mb-3">المدينة النبوية</p>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <a href="https://www.google.com/maps/place/%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9+%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9" target="_blank" class="inline-block bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-all flex-1 text-center">الخريطة</a>
+                            <button class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all flex-1 transport-btn" data-city="المدينة">المواصلات</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الدمام -->
+                <div class="city-card bg-white shadow-md card-hover transition-all" data-aos="fade-up" data-aos-delay="500">
+                    <img src="https://dealapp.sa/blog/wp-content/uploads/2023/05/%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D8%A7%D9%84%D8%AF%D9%85%D8%A7%D9%85.png" alt="الدمام" class="city-image">
+                    <div class="city-overlay">
+                        <h3 class="text-2xl font-bold mb-2">الدمام</h3>
+                        <p class="text-sm mb-3">بوابة الخليج العربي</p>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <a href="https://www.google.com/maps/place/%D8%A7%D9%84%D8%AF%D9%85%D8%A7%D9%85" target="_blank" class="inline-block bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-all flex-1 text-center">الخريطة</a>
+                            <button class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all flex-1 transport-btn" data-city="الدمام">المواصلات</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أبها -->
+                <div class="city-card bg-white shadow-md card-hover transition-all" data-aos="fade-up" data-aos-delay="600">
+                    <img src="https://qafilat-altawhid.com/wp-content/uploads/2023/09/image_6483441-11.jpg" alt="أبها" class="city-image">
+                    <div class="city-overlay">
+                        <h3 class="text-2xl font-bold mb-2">أبها</h3>
+                        <p class="text-sm mb-3">لؤلؤة الجنوب</p>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <a href="https://www.google.com/maps/place/%D8%A3%D8%A8%D9%87%D8%A7" target="_blank" class="inline-block bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-all flex-1 text-center">الخريطة</a>
+                            <button class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all flex-1 transport-btn" data-city="أبها">المواصلات</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الطائف -->
+                <div class="city-card bg-white shadow-md card-hover transition-all" data-aos="fade-up" data-aos-delay="700">
+                    <img src="https://www.daralarkan.com/wp-content/uploads/2024/10/%D8%A7%D9%84%D9%87%D8%AF%D8%A7-%D8%A7%D9%84%D8%B7%D8%A7%D8%A6%D9%81-%D8%AF%D9%84%D9%8A%D9%84-%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D9%84%D9%85-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%AA%D8%B1%D9%81%D9%8A%D9%87%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D9%8A%D8%A9.png" alt="الطائف" class="city-image">
+                    <div class="city-overlay">
+                        <h3 class="text-2xl font-bold mb-2">الطائف</h3>
+                        <p class="text-sm mb-3">مدينة الورد والفاكهة</p>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <a href="https://www.google.com/maps/place/%D8%A7%D9%84%D8%B7%D8%A7%D8%A6%D9%81" target="_blank" class="inline-block bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-all flex-1 text-center">الخريطة</a>
+                            <button class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all flex-1 transport-btn" data-city="الطائف">المواصلات</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بريدة -->
+                <div class="city-card bg-white shadow-md card-hover transition-all" data-aos="fade-up" data-aos-delay="800">
+                    <img src="https://livelovesaudi.net/wp-content/uploads/2024/10/buraidah.jpeg" alt="بريدة" class="city-image">
+                    <div class="city-overlay">
+                        <h3 class="text-2xl font-bold mb-2">بريدة</h3>
+                        <p class="text-sm mb-3">عاصمة القصيم</p>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <a href="https://www.google.com/maps/place/%D8%A8%D8%B1%D9%8A%D8%AF%D8%A9" target="_blank" class="inline-block bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-all flex-1 text-center">الخريطة</a>
+                            <button class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all flex-1 transport-btn" data-city="بريدة">المواصلات</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transport Section -->
+    <section id="transport" class="py-16 bg-white transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 transition-colors duration-300" data-aos="fade-up">وسائل المواصلات</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="transport-card bg-blue-50 text-blue-800" data-aos="fade-up" data-aos-delay="100">
+                    <i data-feather="train" class="w-12 h-12 mb-4"></i>
+                    <h3 class="text-xl font-semibold">القطارات</h3>
+                    <p class="text-sm text-center px-4">خدمات السكك الحديدية بين المدن</p>
+                </div>
+                <div class="transport-card bg-green-50 text-green-800" data-aos="fade-up" data-aos-delay="200">
+                    <i data-feather="bus" class="w-12 h-12 mb-4"></i>
+                    <h3 class="text-xl font-semibold">الحافلات</h3>
+                    <p class="text-sm text-center px-4">النقل العام داخل المدن</p>
+                </div>
+                <div class="transport-card bg-yellow-50 text-yellow-800" data-aos="fade-up" data-aos-delay="300">
+                    <i data-feather="taxi" class="w-12 h-12 mb-4"></i>
+                    <h3 class="text-xl font-semibold">تطبيقات التاكسي</h3>
+                    <p class="text-sm text-center px-4">أوبر، كريم، وغيرها</p>
+                </div>
+                <div class="transport-card bg-purple-50 text-purple-800" data-aos="fade-up" data-aos-delay="400">
+                    <i data-feather="map" class="w-12 h-12 mb-4"></i>
+                    <h3 class="text-xl font-semibold">التنقل الذكي</h3>
+                    <p class="text-sm text-center px-4">خرائط ومسارات التنقل</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GPS Tracker Section -->
+    <section class="py-16 bg-gray-50 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center justify-between bg-white p-8 rounded-xl shadow-md transition-colors duration-300" data-aos="fade-up">
+                <div class="md:w-1/2 mb-8 md:mb-0">
+                    <h2 class="text-3xl font-bold mb-4 transition-colors duration-300">نظام GPS المتكامل</h2>
+                    <p class="text-lg mb-6 text-gray-600 transition-colors duration-300">تتبع موقعك الحالي وابحث عن أفضل الطرق والوجهات القريبة منك باستخدام نظام GPS المتكامل في تطبيقنا.</p>
+                    <button id="showGpsBtn" class="bg-green-600 text-white px-6 py-3 rounded-lg flex items-center">
+                        <i data-feather="map-pin" class="mr-2"></i>
+                        <span>تفعيل GPS</span>
+                    </button>
+                </div>
+                <div class="qr-code-container" data-aos="fade-left" data-aos-delay="200">
+                    <div class="qr-code flex items-center justify-center">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://dlylk.com/app" alt="QR Code">
+                    </div>
+                    <p class="text-sm text-gray-600">امسح الكود لتحميل التطبيق</p>
+                </div>
+            </div>
+            <div id="gpsMap"></div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-white transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 transition-colors duration-300" data-aos="fade-up">خدمات مفيدة</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white shadow-lg rounded-xl p-6 card-hover transition-colors duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i data-feather="clock" class="text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-center mb-3 transition-colors duration-300">مواقيت الصلاة</h3>
+                    <p class="text-gray-600 text-center mb-4 transition-colors duration-300">تعرف على أوقات الصلاة في جميع مدن المملكة</p>
+                    <button class="w-full py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all prayer-times-btn">عرض المواقيت</button>
+                </div>
+                
+                <div class="bg-white shadow-lg rounded-xl p-6 card-hover transition-colors duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i data-feather="map-pin" class="text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-center mb-3 transition-colors duration-300">مواقع هامة</h3>
+                    <p class="text-gray-600 text-center mb-4 transition-colors duration-300">اكتشف أهم المواقع الحكومية والسياحية</p>
+                    <button class="w-full py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-all important-sites-btn">عرض المواقع</button>
+                </div>
+                
+                <div class="bg-white shadow-lg rounded-xl p-6 card-hover transition-colors duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i data-feather="dollar-sign" class="text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-center mb-3 transition-colors duration-300">تحويل العملات</h3>
+                    <p class="text-gray-600 text-center mb-4 transition-colors duration-300">حاسبة لتحويل الريال السعودي إلى العملات الأخرى</p>
+                    <button class="w-full py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-all currency-converter-btn">فتح المحول</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Section -->
+    <section id="emergency" class="py-16 bg-gray-50 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 transition-colors duration-300" data-aos="fade-up">خدمات الطوارئ</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-red-50 rounded-xl p-6 shadow-md card-hover transition-all emergency-btn" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i data-feather="alert-circle" class="text-red-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-center mb-3">الدفاع المدني</h3>
+                    <p class="text-gray-600 text-center mb-4">للإبلاغ عن الحرائق والحوادث</p>
+                    <button class="w-full py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-all">998</button>
+                </div>
+                
+                <div class="bg-blue-50 rounded-xl p-6 shadow-md card-hover transition-all emergency-btn" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i data-feather="heart" class="text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-center mb-3">الطوارئ الطبية</h3>
+                    <p class="text-gray-600 text-center mb-4">للحالات الطبية الطارئة</p>
+                    <button class="w-full py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all">997</button>
+                </div>
+                
+                <div class="bg-green-50 rounded-xl p-6 shadow-md card-hover transition-all emergency-btn" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i data-feather="shield" class="text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-center mb-3">الشرطة</h3>
+                    <p class="text-gray-600 text-center mb-4">للإبلاغ عن الجرائم والحوادث</p>
+                    <button class="w-full py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-all">999</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">دليلك السعودي</h3>
+                    <p class="text-gray-400">بوابة شاملة لكل ما تحتاجه في المملكة العربية السعودية من خدمات ووجهات سياحية وثقافية.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#cities" class="text-gray-400 hover:text-white transition-all">المدن</a></li>
+                        <li><a href="#tourism" class="text-gray-400 hover:text-white transition-all">السياحة</a></li>
+                        <li><a href="#transport" class="text-gray-400 hover:text-white transition-all">المواصلات</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition-all">الخدمات</a></li>
+                        <li><a href="#emergency" class="text-gray-400 hover:text-white transition-all">الطوارئ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">تواصل معنا</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center text-gray-400"><i data-feather="mail" class="mr-2"></i> info@dlylk.com</li>
+                        <li class="flex items-center text-gray-400"><i data-feather="phone" class="mr-2"></i> 920000000</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">تابعنا</h4>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-green-600 transition-all">
+                            <i data-feather="twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-green-600 transition-all">
+                            <i data-feather="instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-green-600 transition-all">
+                            <i data-feather="facebook"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2026 دليلك السعودي. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Prayer Times Modal -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden" id="prayerTimesModal">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md transition-colors duration-300">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold transition-colors duration-300">مواقيت الصلاة</h3>
+                <button class="text-gray-500 hover:text-gray-700" id="closePrayerTimesModal">
+                    <i data-feather="x"></i>
+                </button>
+            </div>
+            <div class="mb-4">
+                <label for="prayerCity" class="block mb-2 transition-colors duration-300">اختر المدينة:</label>
+                <select id="p prayCity" class="w-full p-2 border rounded-lg transition-colors duration-300">
+                    <option value="الرياض">الرياض</option>
+                    <option value="جدة">جدة</option>
+                    <option value="مكة">مكة المكرمة</option>
+                    <option value="المدينة">المدينة المنورة</option>
+                    <option value="الدمام">الدمام</option>
+                </select>
+            </div>
+            <div id="prayerTimesResult" class="space-y-2">
+                <!-- Prayer times will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Important Sites Modal -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden" id="importantSitesModal">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md transition-colors duration-300">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold transition-colors duration-300">مواقع هامة</h3>
+                <button class="text-gray-500 hover:text-gray-700" id="closeImportantSitesModal">
+                    <i data-feather="x"></i>
+                </button>
+            </div>
+            <div class="space-y-3">
+                <a href="https://www.my.gov.sa/" target="_blank" class="block p-3 bg-gray-100 rounded-lg hover:bg-gray-200 transition-all flex items-center transition-colors duration-300">
+                    <i data-feather="external-link" class="mr-2 text-blue-600"></i>
+                    <span>بوابة الحكومة الإلكترونية</span>
+                </a>
+                <a href="https://www.saudi.gov.sa/" target="_blank" class="block p-3 bg-gray-100 rounded-lg hover:bg-gray-200 transition-all flex items-center transition-colors duration-300">
+                    <i data-feather="external-link" class="mr-2 text-blue-600"></i>
+                    <span>البوابة الوطنية السعودية</span>
+                </a>
+                <a href="https://www.spa.gov.sa/" target="_blank" class="block p-3 bg-gray-100 rounded-lg hover:bg-gray-200 transition-all flex items-center transition-colors duration-300">
+                    <i data-feather="external-link" class="mr-2 text-blue-600"></i>
+                    <span>وكالة الأنباء السعودية</span>
+                </a>
+                <a href="https://www.saudia.com/" target="_blank" class="block p-3 bg-gray-100 rounded-lg hover:bg-gray-200 transition-all flex items-center transition-colors duration-300">
+                    <i data-feather="external-link" class="mr-2 text-blue-600"></i>
+                    <span>الخطوط السعودية</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Currency Converter Modal -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden" id="currencyConverterModal">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md transition-colors duration-300">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold transition-colors duration-300">تحويل العملات</h3>
+                <button class="text-gray-500 hover:text-gray-700" id="closeCurrencyConverterModal">
+                    <i data-feather="x"></i>
+                </button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label for="amount" class="block mb-2 transition-colors duration-300">المبلغ (ريال سعودي):</label>
+                    <input type="number" id="amount" class="w-full p-2 border rounded-lg transition-colors duration-300" placeholder="أدخال المبلغ">
+                </div>
+                <div>
+                    <label for="currency" class="block mb-2 transition-colors duration-300">العملة المستهدفة:</label>
+                    <select id="currency" class="w-full p-2 border rounded-lg transition-colors duration-300">
+                        <option value="USD">الدولار الأمريكي (USD)</option>
+                        <option value="EUR">اليورو (EUR)</option>
+                        <option value="GBP">الجنيه الإسترليني (GBP)</option>
+                        <option value="AED">الدرهم الإماراتي (AED)</option>
+                    </select>
+                </div>
+                <button id="convertBtn" class="w-full py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-all">تحويل</button>
+                <div id="conversionResult" class="p-3 bg-gray-100 rounded-lg hidden transition-colors duration-300">
+                    <p class="font-semibold" id="resultText"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transport Modal -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden" id="transportModal">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md transition-colors duration-300">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold transition-colors duration-300" id="transportModalTitle">مواصلات المدينة</h3>
+                <button class="text-gray-500 hover:text-gray-700" id="closeTransportModal">
+                    <i data-feather="x"></i>
+                </button>
+            </div>
+            <div id="transportContent" class="space-y-4">
+                <!-- Transport options will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS for GPS Map -->
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script>
+        // Initialize animations
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const citiesGrid = document.getElementById('citiesGrid');
+
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const cityCards = citiesGrid.querySelectorAll('.city-card');
+            
+            cityCards.forEach(card => {
+                const cityName = card.querySelector('h3').textContent.toLowerCase();
+                if (cityName.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add click-to-call functionality for emergency buttons
+        document.querySelectorAll('.emergency-btn button').forEach(button => {
+            button.addEventListener('click', () => {
+                window.open(`tel:${button.textContent}`, '_self');
+            });
+        });
+
+        // Language switcher functionality
+        const languageBtn = document.getElementById('languageBtn');
+        const currentLang = document.getElementById('currentLang');
+        
+        languageBtn.addEventListener('click', () => {
+            if (currentLang.textContent === 'EN') {
+                currentLang.textContent = 'AR';
+                document.documentElement.lang = 'en';
+                document.documentElement.dir = 'ltr';
+                // Here you would typically reload the page with English content
+                // or use a translation library to switch languages
+                alert('Language switched to English (this is a demo, actual translation would be implemented)');
+            } else {
+                currentLang.textContent = 'EN';
+                document.documentElement.lang = 'ar';
+                document.documentElement.dir = 'rtl';
+                alert('Language switched to Arabic (this is a demo, actual translation would be implemented)');
+            }
+        });
+
+        // Dark mode toggle
+        const darkModeBtn = document.getElementById('darkModeBtn');
+        const darkModeIcon = document.getElementById('darkModeIcon');
+        let darkMode = false;
+
+        darkModeBtn.addEventListener('click', () => {
+            darkMode = !darkMode;
+            if (darkMode) {
+                document.body.classList.add('dark-mode');
+                darkModeIcon.setAttribute('data-feather', 'sun');
+            } else {
+                document.body.classList.remove('dark-mode');
+                darkModeIcon.setAttribute('data-feather', 'moon');
+            }
+            feather.replace();
+        });
+
+        // GPS Tracker Functionality
+        const gpsBtn = document.getElementById('gpsBtn');
+        const gpsIcon = document.getElementById('gpsIcon');
+        const showGpsBtn = document.getElementById('showGpsBtn');
+        const gpsMap = document.getElementById('gpsMap');
+        let map;
+        let userMarker;
+        let watchId;
+
+        gpsBtn.addEventListener('click', toggleGPS);
+        showGpsBtn.addEventListener('click', toggleGPS);
+
+        function toggleGPS() {
+            if (gpsBtn.classList.contains('gps-active')) {
+                // Stop tracking
+                stopGPSTracking();
+                gpsBtn.classList.remove('gps-active');
+                gpsIcon.setAttribute('data-feather', 'map-pin');
+                showGpsBtn.textContent = 'تفعيل GPS';
+                gpsMap.style.display = 'none';
+                feather.replace();
+            } else {
+                // Start tracking
+                startGPSTracking();
+                gpsBtn.classList.add('gps-active');
+                gpsIcon.setAttribute('data-feather', 'map');
+                showGpsBtn.textContent = 'إيقاف GPS';
+                gpsMap.style.display = 'block';
+                feather.replace();
+            }
+        }
+
+        function startGPSTracking() {
+            if (navigator.geolocation) {
+                // Initialize map centered on Saudi Arabia
+                map = L.map('gpsMap').setView([23.8859, 45.0792], 6);
+                
+                // Add OpenStreetMap tiles
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                }).addTo(map);
+
+                // Start watching position
+                watchId = navigator.geolocation.watchPosition(
+                    (position) => {
+                        const { latitude, longitude } = position.coords;
+                        
+                        // Remove previous marker if exists
+                        if (userMarker) {
+                            map.removeLayer(userMarker);
+                        }
+                        
+                        // Add new marker at current position
+                        userMarker = L.marker([latitude, longitude], {
+                            icon: L.divIcon({
+                                className: 'user-location-icon',
+                                html: '<i data-feather="map-pin" style="color: #10B981; width: 24px; height: 24px;"></i>',
+                                iconSize: [24, 24],
+                                iconAnchor: [12, 24]
+                            })
+                        }).addTo(map);
+                        
+                        // Center map on user's position
+                        map.setView([latitude, longitude], 15);
+                        
+                        // Update marker rotation if heading is available
+                        if (position.coords.heading) {
+                            const markerIcon = userMarker.getElement();
+                            if (markerIcon) {
+                                markerIcon.style.transform = `rotate(${position.coords.heading}deg)`;
+                            }
+                        }
+                        
+                        feather.replace();
+                    },
+                    (error) => {
+                        console.error('Error getting location:', error);
+                        alert('حدث خطأ في الحصول على الموقع. يرجى التأكد من تفعيل خدمة الموقع.');
+                    },
+                    {
+                        enableHighAccuracy: true,
+                        maximumAge: 10000,
+                        timeout: 5000
+                    }
+                );
+            } else {
+                alert('Geolocation is not supported by your browser');
+            }
+        }
+
+        function stopGPSTracking() {
+            if (watchId) {
+                navigator.geolocation.clearWatch(watchId);
+                watchId = null;
+            }
+            if (map) {
+                map.remove();
+                map = null;
+            }
+            userMarker = null;
+        }
+
+        // Transport modal functionality
+        const transportBtns = document.querySelectorAll('.transport-btn');
+        const transportModal = document.getElementById('transportModal');
+        const closeTransportModal = document.getElementById('closeTransportModal');
+        const transportModalTitle = document.getElementById('transportModalTitle');
+        const transportContent = document.getElementById('transportContent');
+
+        transportBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const city = btn.getAttribute('data-city');
+                transportModalTitle.textContent = `مواصلات ${city}`;
+                
+                // Mock transport data (in a real app, this would be fetched from an API)
+                let transportData = '';
+                
+                if (city === 'الرياض') {
+                    transportData = `
+                        <div class="p-3 bg-gray-100 rounded-lg transition-colors duration-300">
+                            <h4 class="font-bold mb-2">مترو الرياض</h4>
+                            <p class="text-sm mb-2">6 خطوط تغطي جميع أنحاء المدينة</p>
+                            <a href="#" class="text-blue-600 text-sm">عرض الخريطة</a>
+                        </div>
+                        <div class="p-3 bg-gray-100 rounded-lg transition-colors duration-300">
+                            <h4 class="font-bold mb-2">حافلات النقل العام</h4>
+                            <p class="text-sm mb-2">أكثر من 50 خط حافلات داخل المدينة</p>
+                            <a href="#" class="text-blue-600 text-sm">عرض المسارات</a>
+                        </div>
+                        <div class="p-3 bg-gray-100 rounded-lg transition-colors duration-300">
+                            <h4 class="font-bold mb-2">تطبيقات التاكسي</h4>
+                            <p class="text-sm mb-2">أوبر، كريم، وغيرها متوفرة بكثرة</p>
+                            <a href="#" class="text-blue-600 text-sm">تحميل التطبيقات</a>
+                        </div>
+                    `;
+                } else if (city === 'جدة') {
+                    transportData = `
+                        <div class="p-3 bg-gray-100 rounded-lg transition-colors duration-300">
+                            <h4 class="font-bold mb-2">حافلات النقل العام</h4>
+                            <p class="text-sm mb-2">شبكة حافلات تغطي معظم مناطق المدينة</p>
+                            <a href="#" class="text-blue-600 text-sm">عرض المسارات</a>
+                        </div>
+                        <div class="p-3 bg-gray-100 rounded-lg transition-colors duration-300">
+                            <h4 class="font-bold mb-2">تطبيقات التاكسي</h4>
+                            <p class="text-sm mb-2">أوبر، كريم، وغيرها متوفرة بكثرة</p>
+                            <a href="#" class="text-blue-600 text-sm">تحميل التطبيقات</a>
+                        </div>
+                        <div class="p-3 bg-gray-100 rounded-lg transition-colors duration-300">
+                            <h4 class="font-bold mb-2">خدمات العبارات</h4>
+                            <p class="text-sm mb-2">رحلات بحرية بين جدة والوجهات السياحية</p>
+                            <a href="#" class="text-blue-600 text-sm">عرض الجدول</a>
+                        </div>
+                    `;
+                } else {
+                    transportData = `
+                        <div class="p-3 bg-gray-100 rounded-lg transition-colors duration-300">
+                            <h4 class="font-bold mb-2">حافلات النقل العام</h4>
+                            <p class="text-sm mb-2">خدمات حافلات داخل المدينة</p>
+                            <a href="#" class="text-blue-600 text-sm">عرض المسارات</a>
+                        </div>
+                        <div class="p-3 bg-gray-100 rounded-lg transition-colors duration-300">
+                            <h4 class="font-bold mb-2">تطبيقات التاكسي</h4>
+                            <p class="text-sm mb-2">أوبر، كريم، وغيرها متوفرة</p>
+                            <a href="#" class="text-blue-600 text-sm">تحميل التطبيقات</a>
+                        </div>
+                    `;
+                }
+                
+                transportContent.innerHTML = transportData;
+                transportModal.classList.remove('hidden');
+            });
+        });
+        
+        closeTransportModal.addEventListener('click', () => {
+            transportModal.classList.add('hidden');
+        });
+
+        // Prayer times modal
+        const prayerTimesBtn = document.querySelector('.prayer-times-btn');
+        const prayerTimesModal = document.getElementById('prayerTimesModal');
+        const closePrayerTimesModal = document.getElementById('closePrayerTimesModal');
+        
+        prayerTimesBtn.addEventListener('click', () => {
+            prayerTimesModal.classList.remove('hidden');
+            // In a real app, this would fetch actual prayer times
+            document.getElementById('prayerTimesResult').innerHTML = `
+                <div class="flex justify-between p-2 bg-gray-100 rounded-lg transition-colors duration-300">
+                    <span>الفجر:</span>
+                    <span>4:30 ص</span>
+                </div>
+                <div class="flex justify-between p-2 bg-gray-100 rounded-lg transition-colors duration-300">
+                    <span>الشروق:</span>
+                    <span>5:45 ص</span>
+                </div>
+                <div class="flex justify-between p-2 bg-gray-100 rounded-lg transition-colors duration-300">
+                    <span>الظهر:</span>
+                    <span>12:00 م</span>
+                </div>
+                <div class="flex justify-between p-2 bg-gray-100 rounded-lg transition-colors duration-300">
+                    <span>العصر:</span>
+                    <span>3:15 م</span>
+                </div>
+                <div class="flex justify-between p-2 bg-gray-100 rounded-lg transition-colors duration-300">
+                    <span>المغرب:</span>
+                    <span>6:30 م</span>
+                </div>
+                <div class="flex justify-between p-2 bg-gray-100 rounded-lg transition-colors duration-300">
+                    <span>العشاء:</span>
+                    <span>8:00 م</span>
+                </div>
+            `;
+        });
+        
+        closePrayerTimesModal.addEventListener('click', () => {
+            prayerTimesModal.classList.add('hidden');
+        });
+
+        // Important sites modal
+        const importantSitesBtn = document.querySelector('.important-sites-btn');
+        const importantSitesModal = document.getElementById('importantSitesModal');
+        const closeImportantSitesModal = document.getElementById('closeImportantSitesModal');
+        
+        importantSitesBtn.addEventListener('click', () => {
+            importantSitesModal.classList.remove('hidden');
+        });
+        
+        closeImportantSitesModal.addEventListener('click', () => {
+            importantSitesModal.classList.add('hidden');
+        });
+
+        // Currency converter modal
+        const currencyConverterBtn = document.querySelector('.currency-converter-btn');
+        const currencyConverterModal = document.getElementById('currencyConverterModal');
+        const closeCurrencyConverterModal = document.getElementById('closeCurrencyConverterModal');
+        const convertBtn = document.getElementById('convertBtn');
+        const conversionResult = document.getElementById('conversionResult');
+        const resultText = document.getElementById('resultText');
+        
+        currencyConverterBtn.addEventListener('click', () => {
+            currencyConverterModal.classList.remove('hidden');
+        });
+        
+        closeCurrencyConverterModal.addEventListener('click', () => {
+            currencyConverterModal.classList.add('hidden');
+        });
+
+        convertBtn.addEventListener('click', () => {
+            const amount = parseFloat(document.getElementById('amount').value);
+            const currency = document.getElementById('currency').value;
+            
+            if (isNaN(amount) || amount <= 0) {
+                alert('الرجاء إدخال مبلغ صحيح');
+                return;
+            }
+            
+            // Mock conversion rates (in a real app, these would be fetched from an API)
+            const rates = {
+                'USD': 0.27,
+                'EUR': 0.24,
+                'GBP': 0.21,
+                'AED': 1.00
+            };
+            
+            const convertedAmount = (amount * rates[currency]).toFixed(2);
+            const currencyNames = {
+                'USD': 'دولار أمريكي',
+                'EUR': 'يورو',
+                'GBP': 'جنيه إسترليني',
+                'AED': 'درهم إماراتي'
+            };
+            
+            resultText.textContent = `${amount} ريال سعودي = ${convertedAmount} ${currencyNames[currency]}`;
+            conversionResult.classList.remove('hidden');
+        });
+
+        feather.replace();
+    </script>
+</body>
+</html>
